@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة عادل | ADEL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#0f172a;min-height:100vh;color:#fff}
+body.light{background:#eef2ff;color:#111}
+body.light .sidebar,body.light .card{background:#fff;color:#111;border-color:#e2e8f0}
+body.light .course,body.light input,body.light .info div,body.light .price-row{background:#f8fafc;color:#111}
+/* الهيدر */
+.header{position:fixed;top:0;right:0;left:0;height:62px;background:#1e293b;border-bottom:1px solid #334155;display:flex;align-items:center;justify-content:space-between;padding:0 15px;z-index:100}
+body.light .header{background:#fff;border-color:#e2e8f0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.logo-img{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#a855f7,#22c55e);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 0 20px #a855f7;position:relative}
+.logo-img:after{content:"";position:absolute;width:8px;height:8px;background:#22c55e;border-radius:50%;bottom:-2px;left:-2px;border:2px solid #1e293b}
+.logo span{color:#0ea5e9}
+.menu-btn{font-size:24px;background:#0f172a;border:1px solid #334155;color:#fff;width:42px;height:42px;border-radius:12px;cursor:pointer}
+body.light .menu-btn{background:#f1f5f9;color:#111}
+.mode-btn{padding:9px 14px;border-radius:30px;border:1px solid #334155;background:#0f172a;color:#fff;cursor:pointer}
+body.light .mode-btn{background:#f1f5f9;color:#111}
+/* الشريط الجانبي */
+.sidebar{position:fixed;top:62px;right:0;bottom:0;width:260px;background:#1e293b;border-left:1px solid #334155;padding:18px;z-index:99;transform:translateX(0);transition:.3s;overflow-y:auto}
+.sidebar.hide{transform:translateX(280px)}
+.sidebar .user-mini{text-align:center;background:linear-gradient(135deg,#0ea5e9,#a855f7);padding:18px 10px;border-radius:18px;margin-bottom:15px}
+.sidebar .user-mini img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;object-position:top}
+.sidebar .user-mini h3{margin-top:8px;font-size:17px}.sidebar .user-mini p{font-size:12px;opacity:.9}
+.wallet-mini{background:#0f172a;padding:12px;border-radius:14px;text-align:center;margin-bottom:15px;border:1px solid #334155}
+.wallet-mini b{color:#22c55e;font-size:20px}
+.nav button{width:100%;text-align:right;padding:14px;border:none;background:transparent;color:inherit;border-radius:14px;cursor:pointer;font-size:15px;font-weight:bold;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.nav button.active{background:linear-gradient(90deg,#0ea5e9,#a855f7);color:#fff;box-shadow:0 8px 20px rgba(168,85,247,.4)}
+.nav button small{margin-right:auto;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:20px;font-size:11px}
+.logout{width:100%;padding:12px;border:none;background:transparent;color:#ef4444;font-weight:bold;cursor:pointer;margin-top:10px}
+/* المحتوى */
+.main{padding:78px 15px 20px;transition:.3s;max-width:520px;margin:0 auto}
+.main.full{max-width:520px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:25px;padding:22px;box-shadow:0 0 30px rgba(14,165,233,.25);margin-bottom:16px}
+.profile-head{text-align:center;background:linear-gradient(135deg,#0ea5e9,#a855f7,#22c55e);margin:-22px -22px 18px;padding:22px 10px 50px;border-radius:22px 22px 0 0}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid #fff;margin:-45px auto 8px;display:block;object-position:top;box-shadow:0 0 25px #a855f7}
+.name{font-size:24px;text-align:center}.job{color:#22c55e;font-weight:bold;text-align:center}
+.badge{display:block;text-align:center;margin:8px auto 0;width:fit-content;background:#fef9c3;color:#854d0e;padding:6px 14px;border-radius:30px;font-size:12px;font-weight:bold}
+.about{background:#0f172a;margin:15px 0;padding:14px;border-radius:15px;line-height:1.8;font-size:14px}
+.about b{color:#0ea5e9}
+.info div{background:#0f172a;padding:11px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;font-size:14px}
+h2{font-size:21px}h2 span{color:#a855f7}
+.sub{color:#94a3b8;font-size:13px;margin:8px 0 15px}
+.tabs{display:flex;background:#0f172a;padding:5px;border-radius:50px;margin-bottom:15px}
+body.light .tabs{background:#f1f5f9}
+.tabs button{flex:1;padding:12px;border:none;border-radius:50px;background:transparent;color:#94a3b8;font-weight:bold;cursor:pointer}
+.tabs button.active{background:linear-gradient(90deg,#0ea5e9,#a855f7);color:#fff}
+label{display:block;font-size:13px;color:#94a3b8;margin:12px 0 6px;font-weight:bold}
+input,select{width:100%;padding:14px;border:1px solid #334155;border-radius:13px;background:#0f172a;color:#fff;outline:none;font-size:15px}
+input:focus,select:focus{border-color:#0ea5e9;box-shadow:0 0 12px #0ea5e9}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:13px;color:#94a3b8}
+.row a{color:#0ea5e9;text-decoration:none;font-weight:bold}
+.btn{width:100%;padding:15px;border:none;border-radius:50px;background:linear-gradient(90deg,#0ea5e9,#a855f7);color:#fff;font-size:17px;font-weight:900;cursor:pointer;margin-top:10px;display:block;text-align:center;text-decoration:none}
+.btn.green{background:linear-gradient(90deg,#22c55e,#0ea5e9)}
+.btn.orange{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:12px;padding:11px;border-radius:12px;text-align:center;font-size:14px;display:none;background:#fee2e2;color:#991b1b}
+.msg.ok{background:#dcfce7;color:#166534}
+/* كورسات */
+.course{background:#0f172a;border:1px solid #334155;border-radius:22px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.course:before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#0ea5e9,#a855f7,#22c55e)}
+.course.two:before{background:linear-gradient(90deg,#f59e0b,#ef4444,#a855f7)}
+.badge2{position:absolute;top:12px;left:12px;background:#22c55e;color:#fff;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:bold}
+.badge2.hot{background:#ef4444}
+.course h3{font-size:19px;margin-top:6px}
+.course .desc{color:#94a3b8;font-size:13px;line-height:1.7;margin:8px 0}
+.course ul{list-style:none;margin:10px 0;font-size:13px;line-height:2}
+.price-row{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:12px 14px;border-radius:14px;margin:12px 0}
+.price{font-size:24px;font-weight:900;color:#22c55e}.old{font-size:13px;color:#94a3b8;text-decoration:line-through;margin-left:5px}
+.owned{background:#dcfce7;color:#166534;padding:10px;border-radius:50px;text-align:center;font-weight:bold}
+/* محفظة */
+.wallet-card{text-align:center;background:linear-gradient(135deg,#0ea5e9,#a855f7);padding:22px;border-radius:22px;margin-bottom:15px}
+.wallet-card .bal{font-size:38px;font-weight:900}
+.wallet-card p{font-size:13px;opacity:.9}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pay-opt{padding:14px;border:2px solid #334155;border-radius:16px;cursor:pointer;text-align:center;background:#0f172a}
+.pay-opt.active{border-color:#22c55e;background:#14532d}
+.pay-opt b{display:block;margin-top:5px}
+.history{background:#0f172a;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:2}
+body.light .history{background:#f8fafc}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="logo"><div class="logo-img">ع</div> منصة <span>عادل</span></div>
+  <button class="mode-btn" onclick="toggleMode()">🌙</button>
+</div>
+
+<!-- الشريط الجانبي -->
+<div class="sidebar" id="sidebar">
+  <div class="user-mini">
+    <img src="my.jpg" onerror="this.src='https://via.placeholder.com/150'" alt="عادل">
+    <h3 id="sideName">عادل بسام سعيد</h3>
+    <p id="sideGrade">تانية ثانوي</p>
+  </div>
+  <div class="wallet-mini">💰 رصيد المحفظة<br><b id="sideBalance">0 جنيه</b></div>
+  <div class="nav">
+    <button id="nav-home" class="active" onclick="goPage('home')">🏠 الشاشة الرئيسية</button>
+    <button id="nav-courses" onclick="goPage('courses')">📚 الكورسات <small>2</small></button>
+    <button id="nav-account" onclick="goPage('account')">👤 معلومات حسابي</button>
+    <button id="nav-wallet" onclick="goPage('wallet')">💳 المحفظة <small id="navBal">0 ج</small></button>
+  </div>
+  <button class="logout" onclick="logout()">🚪 تسجيل خروج</button>
+  <p style="text-align:center;color:#94a3b8;font-size:11px;margin-top:12px">© 2026 منصة عادل<br>01153558964</p>
+</div>
+
+<div class="main" id="main">
+
+  <!-- ===== تسجيل الدخول ===== -->
+  <div id="authBox" class="card">
+    <div style="text-align:center">
+      <img src="my.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #0ea5e9;box-shadow:0 0 25px #0ea5e9,0 0 40px #a855f7;object-position:top" onerror="this.src='https://via.placeholder.com/150'">
+      <h2 style="margin-top:10px">دخول <span>المنصة</span></h2>
+      <p class="sub">سجل دخولك عشان تشوف الكورسات والمحفظة</p>
+    </div>
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="showTab('login')">تسجيل دخول</button>
+      <button id="tabSignup" onclick="showTab('signup')">حساب جديد</button>
+    </div>
+    <div id="loginForm">
+      <label>📧 الإيميل</label><input id="loginUser" placeholder="اكتب إيميلك">
+      <label>🔒 كلمة السر</label><input id="loginPass" type="password" placeholder="كلمة السر">
+      <div class="row"><span><input type="checkbox" checked> افتكرني</span><a href="#" onclick="alert('هبعتلك رابط')">نسيت كلمة السر؟</a></div>
+      <button class="btn" onclick="login()">دخول 🚀</button>
+      <p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:10px">حساب تجريبي: adel / 123456</p>
+    </div>
+    <div id="signupForm" style="display:none">
+      <label>👤 الاسم بالكامل</label><input id="suName" placeholder="عادل بسام سعيد">
+      <label>📧 الإيميل</label><input id="suEmail" placeholder="example@gmail.com">
+      <label>🔒 كلمة السر</label><input id="suPass" type="password" placeholder="على الأقل 6 حروف">
+      <label>🎓 الصف الدراسي</label><input id="suGrade" placeholder="تانية ثانوي">
+      <label>📱 رقم المحفظة (واتساب)</label><input id="suPhone" placeholder="01153558964">
+      <button class="btn green" onclick="signup()">إنشاء حساب ✨</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <!-- ===== الشاشة الرئيسية ===== -->
+  <div id="page-home" class="hidden">
+    <div class="card">
+      <div style="text-align:center;background:linear-gradient(135deg,#0ea5e9,#a855f7);margin:-22px -22px 18px;padding:22px 10px 50px;border-radius:22px 22px 0 0">
+        <h2>أهلاً بيك في صفحتي 👋</h2><p style="font-size:13px;opacity:.9;margin-top:6px">نورتني .. اتشرف بمعرفتك</p>
+      </div>
+      <img src="my.jpg" class="avatar" onerror="this.src='https://via.placeholder.com/150'">
+      <div class="name" id="homeName">عادل بسام سعيد</div><div class="job">طالب في الصف الثاني الثانوي</div>
+      <span class="badge">🎓 تانية بكالوريا | ثانوي</span>
+      <div class="about"><b>عرف بنفسي:</b><br>انا <b>عادل بسام سعيد</b>، طالب في تانية ثانوي من مصر. بحب التعلم والتكنولوجيا وبحاول اطور من نفسي كل يوم.</div>
+      <div class="info"><div><span>📱 رقم الهاتف</span><b>01153558964</b></div><div><span>📚 المرحلة</span><b>تانية ثانوي</b></div><div><span>📍 البلد</span><b>مصر 🇪🇬</b></div></div>
+      <button class="btn" onclick="goPage('courses')">شوف الكورسات 📚</button>
+      <button class="btn green" onclick="goPage('wallet')">اشحن المحفظة 💳</button>
+    </div>
+  </div>
+
+  <!-- ===== الكورسات ===== -->
+  <div id="page-courses" class="hidden">
+    <div class="card">
+      <h2>🔥 كورسات <span>البرمجة</span></h2><p class="sub">ادفع من المحفظة أو اشحن واشترك</p>
+      <div style="background:#0f172a;padding:12px;border-radius:14px;text-align:center;margin-bottom:15px">رصيدك الحالي: <b id="courseBalance" style="color:#22c55e;font-size:18px">0 جنيه</b> <button onclick="goPage('wallet')" style="background:#22c55e;color:#fff;border:none;padding:6px 12px;border-radius:20px;cursor:pointer">+ اشحن</button></div>
+
+      <div class="course">
+        <span class="badge2">الأكثر مبيعاً ⭐</span><div style="font-size:35px">💻</div>
+        <h3>كورس الشهر الأول - برمجة</h3><p class="desc">من الصفر، HTML + CSS + JavaScript + مشروع عملي.</p>
+        <ul><li>8 حصص مسجلة + حصتين لايف</li><li>مشروع عملي + شهادة</li></ul>
+        <div class="price-row"><span>السعر</span><div><span class="old">250 ج</span><span class="price">175 <small>جنيه</small></span></div></div>
+        <div id="buy1"><button class="btn green" onclick="buyCourse(1,175,'الشهر الأول')">اشترك من المحفظة - 175 ج 🚀</button></div>
+      </div>
+
+      <div class="course two">
+        <span class="badge2 hot">متقدم 🔥</span><div style="font-size:35px">🚀</div>
+        <h3>كورس الشهر التاني - برمجة</h3><p class="desc">JavaScript متقدم + مواقع احترافية + ازاي تجيب شغل.</p>
+        <ul><li>8 حصص + حصتين لايف</li><li>مشروع تخرج كامل</li></ul>
+        <div class="price-row"><span>السعر</span><div><span class="old">300 ج</span><span class="price">175 <small>جنيه</small></span></div></div>
+        <div id="buy2"><button class="btn orange" onclick="buyCourse(2,175,'الشهر التاني')">اشترك من المحفظة - 175 ج 🔥</button></div>
+      </div>
+
+      <div style="background:#fef9c3;color:#854d0e;padding:12px;border-radius:14px;text-align:center;font-size:13px">💡 عرض: الكورسين بـ <b>350 جنيه</b> بدل 550<br><button class="btn" onclick="buyBoth()" style="margin-top:8px">اشترك في الكورسين - 350 ج</button></div>
+    </div>
+  </div>
+
+  <!-- ===== معلومات حسابي ===== -->
+  <div id="page-account" class="hidden">
+    <div class="card">
+      <div style="text-align:center"><img id="accImg" src="my.jpg" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #a855f7;object-position:top" onerror="this.src='https://via.placeholder.com/150'"><h2 style="margin-top:8px">معلومات <span>حسابي</span></h2></div>
+      <label>👤 الاسم</label><input id="accName" value="عادل بسام سعيد">
+      <label>📧 الإيميل</label><input id="accEmail" value="adel">
+      <label>📱 رقم المحفظة</label><input id="accPhone" value="01153558964">
+      <label>🎓 الصف</label><input id="accGrade" value="تانية ثانوي">
+      <label>🔒 كلمة السر الجديدة</label><input id="accPass" type="password" placeholder="سيبها فاضية لو مش عايز تغيرها">
+      <button class="btn" onclick="saveAccount()">حفظ التعديلات ✅</button>
+      <div id="accMsg" class="msg"></div>
+      <hr style="border:1px solid #334155;margin:18px 0">
+      <h3>📚 كورساتي</h3><p id="myCourses" style="color:#94a3b8;font-size:13px;margin-top:8px">لسه مشتركتش في أي كورس</p>
+    </div>
+  </div>
+
+  <!-- ===== المحفظة ===== -->
+  <div id="page-wallet" class="hidden">
+    <div class="card">
+      <h2>💳 <span>محفظتي</span></h2><p class="sub">اشحن واشترك في الكورسات من هنا</p>
+      <div class="wallet-card"><p>رصيدك الحالي</p><div class="bal" id="walletBalance">0 جنيه</div><p>01153558964 - عادل بسام سعيد</p></div>
+
+      <label>💰 المبلغ اللي عايز تشحنه</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:10px 0">
+        <button onclick="setAmount(175)" style="padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;cursor:pointer;font-weight:bold">175 ج</button>
+        <button onclick="setAmount(350)" style="padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;cursor:pointer;font-weight:bold">350 ج</button>
+        <button onclick="setAmount(500)" style="padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;cursor:pointer;font-weight:bold">500 ج</button>
+        <button onclick="setAmount(1000)" style="padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;cursor:pointer;font-weight:bold">1000 ج</button>
+      </div>
+      <input id="amount" type="number" placeholder="اكتب المبلغ - مثال 175" value="175">
+
+      <label>اختر طريقة الشحن</label>
+      <div class="pay-grid">
+        <div class="pay-opt active" onclick="selectPay(this,'اتصالات كاش')"><span style="font-size:28px">🟢</span><b>اتصالات كاش</b><span style="font-size:11px;color:#94a3b8">Etisalat Cash</span></div>
+        <div class="pay-opt" onclick="selectPay(this,'فودافون كاش')"><span style="font-size:28px">🔴</span><b>فودافون كاش</b><span style="font-size:11px;color:#94a3b8">Vodafone Cash</span></div>
+        <div class="pay-opt" onclick="selectPay(this,'أورانج كاش')"><span style="font-size:28px">🟠</span><b>أورانج كاش</b><span style="font-size:11px;color:#94a3b8">Orange Cash</span></div>
+        <div class="pay-opt" onclick="selectPay(this,'انستا باي')"><span style="font-size:28px">💜</span><b>انستا باي</b><span style="font-size:11px;color:#94a3b8">InstaPay</span></div>
+      </div>
+
+      <label>📱 رقم المحفظة اللي هتحول منها</label><input id="fromPhone" placeholder="مثال: 01153558964">
+      <div style="background:#fef9c3;color:#854d0e;padding:12px;border-radius:12px;font-size:13px;line-height:1.7;margin-top:12px">
+        <b>حول على الرقم ده:</b> <b style="font-size:16px">01153558964</b><br>
+        بعد التحويل دوس تأكيد، وهنراجع ونضيف الرصيد.
+      </div>
+      <button class="btn green" onclick="chargeWallet()">اشحن المحفظة دلوقتي 💰</button>
+      <a class="btn" style="background:#25D366" href="https://wa.me/201153558964?text=عايز%20اشحن%20المحفظة" target="_blank">أو اشحن عن طريق واتساب 💬</a>
+      <div id="walletMsg" class="msg"></div>
+      <h3 style="margin-top:15px">🧾 آخر العمليات</h3>
+      <div class="history" id="history">مفيش عمليات لسه</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let users = {};
+users['adel'] = {name:'عادل بسام سعيد', email:'adel', pass:'123456', grade:'تانية ثانوي', phone:'01153558964'};
+let currentUser = null;
+let balance = 0;
+let owned = [];
+let selectedPay = 'اتصالات كاش';
+let mode = 'dark';
+
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('hide'); }
+function toggleMode(){ mode = mode==='dark' ? 'light' : 'dark'; document.body.classList.toggle('light', mode==='light'); }
+function setAmount(v){ document.getElementById('amount').value = v; }
+function selectPay(el, name){ document.querySelectorAll('.pay-opt').forEach(e=>e.classList.remove('active')); el.classList.add('active'); selectedPay = name; }
+function showTab(t){
+  document.getElementById('loginForm').style.display = t==='login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = t==='signup' ? 'block' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabSignup').classList.toggle('active', t==='signup');
+}
+function showMsg(text, ok){ let m=document.getElementById('msg'); m.innerText=text; m.style.display='block'; m.className='msg '+(ok?'ok':''); }
+function signup(){
+  let name=document.getElementById('suName').value.trim();
+  let email=document.getElementById('suEmail').value.trim();
+  let pass=document.getElementById('suPass').value;
+  let grade=document.getElementById('suGrade').value.trim();
+  let phone=document.getElementById('suPhone').value.trim();
+  if(!name||!email||!pass){showMsg('❌ املى كل البيانات',false);return;}
+  if(pass.length<6){showMsg('❌ كلمة السر لازم 6 حروف',false);return;}
+  if(users[email]){showMsg('❌ الإيميل ده معمول بيه حساب',false);return;}
+  users[email]={name,email,pass,grade,phone};
+  showMsg('✅ تم إنشاء حسابك! سجل دخول دلوقتي',true);
+  setTimeout(()=>{showTab('login');document.getElementById('loginUser').value=email;},700);
+}
+function login(){
+  let u=document.getElementById('loginUser').value.trim();
+  let p=document.getElementById('loginPass').value;
+  if(!u||!p){showMsg('❌ اكتب الإيميل وكلمة السر',false);return;}
+  let user=users[u];
+  if(!user){showMsg('❌ مفيش حساب بالايميل ده',false);return;}
+  if(user.pass!==p){showMsg('❌ كلمة السر غلط',false);return;}
+  currentUser=user;
+  document.getElementById('authBox').style.display='none';
+  document.getElementById('sideName').innerText=user.name;
+  document.getElementById('sideGrade').innerText=user.grade||'تانية ثانوي';
+  document.getElementById('homeName').innerText=user.name;
+  document.getElementById('accName').value=user.name;
+  document.getElementById('accEmail').value=user.email;
+  document.getElementById('accPhone').value=user.phone||'01153558964';
+  document.getElementById('accGrade').value=user.grade||'تانية ثانوي';
+  goPage('home');
+}
+function logout(){
+  currentUser=null; balance=0; owned=[];
+  updateWalletUI();
+  document.getElementById('authBox').style.display='block';
+  ['page-home','page-courses','page-account','page-wallet'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('sidebar').classList.add('hide');
+  window.scrollTo(0,0);
+}
+function goPage(page){
+  if(!currentUser && page!=='home'){ alert('سجل دخول الأول'); return; }
+  ['home','courses','account','wallet'].forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('hidden', p!==page);
+    document.getElementById('nav-'+p).classList.toggle('active', p===page);
+  });
+  window.scrollTo(0,0);
+  if(window.innerWidth<700) document.getElementById('sidebar').classList.add('hide');
+}
+function updateWalletUI(){
+  document.getElementById('walletBalance').innerText = balance + ' جنيه';
+  document.getElementById('sideBalance').innerText = balance + ' جنيه';
+  document.getElementById('navBal').innerText = balance + ' ج';
+  document.getElementById('courseBalance').innerText = balance + ' جنيه';
+  if(owned.includes(1)) document.getElementById('buy1').innerHTML='<div class="owned">✅ انت مشترك في الكورس ده</div>';
+  if(owned.includes(2)) document.getElementById('buy2').innerHTML='<div class="owned">✅ انت مشترك في الكورس ده</div>';
+  document.getElementById('myCourses').innerText = owned.length ? 'انت مشترك في: ' + owned.map(i=> i===1?'كورس الشهر الأول':'كورس الشهر التاني').join(' + ') : 'لسه مشتركتش في أي كورس';
+}
+function chargeWallet(){
+  let amt = parseInt(document.getElementById('amount').value);
+  let from = document.getElementById('fromPhone').value.trim();
+  if(!amt || amt < 10){ showWalletMsg('❌ اكتب مبلغ صحيح على الأقل 10 جنيه', false); return; }
+  if(!from){ showWalletMsg('❌ اكتب رقم المحفظة اللي حولت منها', false); return; }
+  // محاكاة للشحن - في الموقع الحقيقي هتربطها ببوابة دفع
+  balance += amt;
+  updateWalletUI();
+  let h = document.getElementById('history');
+  let line = '✅ +' + amt + ' جنيه - شحن بـ ' + selectedPay + ' من ' + from + ' - ' + new Date().toLocaleString('ar-EG');
+  h.innerHTML = h.innerHTML==='مفيش عمليات لسه' ? line : h.innerHTML + '<br>' + line;
+  showWalletMsg('✅ تم شحن ' + amt + ' جنيه بـ ' + selectedPay + ' - رصيدك دلوقتي ' + balance + ' جنيه', true);
+}
+function showWalletMsg(t, ok){ let m=document.getElementById('walletMsg'); m.innerText=t; m.style.display='block'; m.className='msg '+(ok?'ok':''); }
+function buyCourse(id, price, name){
+  if(owned.includes(id)){ alert('انت مشترك فيه خلاص'); return; }
+  if(balance < price){ alert('❌ رصيدك مش كفاية، اشحن المحفظة الأول'); goPage('wallet'); return; }
+  balance -= price; owned.push(id); updateWalletUI();
+  let h=document.getElementById('history');
+  let line = '📚 -' + price + ' جنيه - اشتراك ' + name + ' - ' + new Date().toLocaleString('ar-EG');
+  h.innerHTML = h.innerHTML==='مفيش عمليات لسه' ? line : h.innerHTML + '<br>' + line;
+  alert('🎉 مبروك! اشتركت في كورس ' + name + ' - رصيدك دلوقتي ' + balance + ' جنيه');
+}
+function buyBoth(){
+  if(owned.includes(1) && owned.includes(2)){ alert('انت مشترك في الكورسين خلاص'); return; }
+  if(balance < 350){ alert('❌ رصيدك مش كفاية، اشحن 350 جنيه'); goPage('wallet'); return; }
+  balance -= 350; owned=[1,2]; updateWalletUI();
+  alert('🎉 مبروك! اشتركت في الكورسين - رصيدك دلوقتي ' + balance + ' جنيه');
+}
+function saveAccount(){
+  let n=document.getElementById('accName').value.trim();
+  let g=document.getElementById('accGrade').value.trim();
+  let ph=document.getElementById('accPhone').value.trim();
+  if(currentUser){ currentUser.name=n; currentUser.grade=g; currentUser.phone=ph; }
+  document.getElementById('sideName').innerText=n;
+  document.getElementById('homeName').innerText=n;
+  let m=document.getElementById('accMsg'); m.innerText='✅ تم حفظ بياناتك بنجاح'; m.style.display='block'; m.className='msg ok';
+}
+// ابدأ بالشريط مخفي على الموبايل
+if(window.innerWidth<700) document.getElementById('sidebar').classList.add('hide');
+updateWalletUI();
+</script>
+</body>
+</html>
